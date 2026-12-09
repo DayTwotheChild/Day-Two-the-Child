@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lidah Buaya (Aloe vera)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf9f5;--ink:#17301f;--g:#2d5a3d;--card:#edf2eb;--or:#d9730d;--mut:#5d6b60;--serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:400 15px/1.6 var(--sans);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero{display:grid;gap:20px;max-width:1040px;margin:0 auto;padding:32px 20px 8px;grid-template-areas:"top" "plate" "body"}
+.top{grid-area:top}.plate{grid-area:plate;margin:0}.body{grid-area:body}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"plate top" "plate body";align-content:center;column-gap:48px;min-height:calc(100vh - 70px)}.top{align-self:end}.body{align-self:start}}
+h1{font:700 clamp(46px,9vw,78px)/.95 var(--serif);margin:0 0 10px;letter-spacing:-.02em}
+.sci{font:italic 500 21px var(--serif);color:var(--g);margin:0}.sci small{font:400 13px var(--sans);font-style:normal;color:var(--or);margin-right:8px}
+.plate svg{width:100%;max-width:460px;display:block;margin:0 auto}
+.ann text{font:500 9px var(--sans);fill:var(--mut)}.ann path{stroke:#9aa99c;fill:none;stroke-width:.8}.ann circle{fill:var(--or)}
+/* Pot terawang agar akar terlihat. Hanya berlaku di gambar utama; kapal di game memakai SVG mandiri sehingga tidak ikut berubah. */
+#al .pot-body{fill-opacity:.22;stroke:#c4622d;stroke-width:1.4;stroke-linejoin:round;stroke-dasharray:0 92 400}#al .pot-rim{fill-opacity:.55;stroke:#d4713a;stroke-width:1.2}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:4px 0 14px}
+@media(min-width:560px){.tabs{grid-template-columns:repeat(4,1fr)}}
+.tab{font:600 15px/1.2 var(--serif);text-align:left;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:14px;padding:12px;cursor:pointer;display:grid;gap:8px;transition:background .2s,color .2s}
+.tab svg{width:22px;height:22px;fill:none;stroke:var(--g);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{background:var(--g);color:var(--bg)}.tab.on svg{stroke:var(--bg)}
+.tab.gm{border-color:var(--or);border-style:dashed}.tab.gm svg{stroke:var(--or)}
+.tab:focus-visible,#game button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.pn{background:var(--card);border-radius:16px;padding:20px;animation:in .3s ease}.pn[hidden]{display:none}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.pn h2{font:700 24px/1.2 var(--serif);margin:0 0 12px}.pn h3{font:600 17px var(--serif);margin:18px 0 6px;color:var(--g)}
+.pn p{margin:0 0 10px}.pn ul{margin:0;padding-left:18px}.pn li{margin:0 0 6px}.pn li::marker{color:var(--or)}
+.note{font-size:13px;color:var(--mut)}
+.rk{list-style:none;margin:0 0 12px 6px;padding:0 0 0 22px;border-left:2px dashed #b3c5b0}
+.rk li{position:relative;display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:baseline;padding:7px 0;margin:0}
+.rk li::before{content:"";position:absolute;left:-29px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--g)}
+.rk li:last-child::before{background:var(--or);border-color:var(--or)}
+.rk span{font:500 13px var(--sans);color:var(--or)}.rk b{font:600 19px var(--serif)}.rk em{display:block;font:400 13px var(--sans);color:var(--mut)}
+.src{font-size:13px;color:var(--mut)}.src a{color:var(--g)}
+footer{text-align:center;font-size:13px;color:var(--mut);padding:26px 20px 34px}footer b{color:var(--ink);font-family:var(--serif);font-size:15px}
+#game{position:fixed;inset:0;background:#0f2216;display:grid;place-items:center;z-index:9}#game[hidden]{display:none}
+.gw{position:relative;width:min(100vw,520px);height:100dvh;overflow:hidden;touch-action:none;user-select:none}
+#cv{width:100%;height:100%;display:block}
+.hud{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:14px;color:#faf9f5}
+#ex{font:500 13px var(--sans);color:#faf9f5;background:rgba(250,249,245,.12);border:1px solid rgba(250,249,245,.35);border-radius:999px;padding:6px 12px;cursor:pointer}
+#sc{font:700 24px var(--serif)}
+#ov{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:28px;background:rgba(15,34,22,.8);color:#faf9f5}#ov[hidden]{display:none}
+#ov h2{font:700 30px/1.1 var(--serif);margin:0}#ov p{margin:0;max-width:300px;color:#cfd9cc}
+#go{font:600 16px var(--sans);background:var(--or);color:#fff;border:0;border-radius:12px;padding:12px 26px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.pn{animation:none}}
+</style>
+</head>
+<body>
+<main class="hero">
+ <div class="top">
+  <h1>Lidah Buaya</h1>
+  <p class="sci"><small>nama ilmiah</small><i>Aloe vera</i> (L.) Burm.f.</p>
+ </div>
+
+ <figure class="plate">
+  <svg id="al" viewBox="-40 0 300 262" role="img" aria-label="Ilustrasi tanaman lidah buaya dalam pot">
+   <defs>
+    <linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2f6b3d"/><stop offset="1" stop-color="#7fb865"/></linearGradient>
+    <g id="lf">
+     <path d="M0 0C-15-30-17-85 0-150 17-85 15-30 0 0Z" fill="url(#lg)"/>
+     <path d="M0-6C0-50 0-100 0-140" stroke="#1f4a2c" stroke-opacity=".3" fill="none"/>
+     <path d="M0 0C-15-30-17-85 0-150M0 0C15-30 17-85 0-150" stroke="#f1ecd0" stroke-width="3" stroke-linecap="round" stroke-dasharray=".1 9" fill="none"/>
+    </g>
+   </defs>
+   <ellipse cx="110" cy="253" rx="66" ry="6" fill="#17301f" opacity=".1"/>
+   <g id="flower">
+    <defs>
+     <linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#f5b82e"/><stop offset="1" stop-color="#e07b1a"/></linearGradient>
+     <g id="fl">
+      <path d="M0 0C4.5-3 9-2 10 3" fill="none" stroke="#5f9a4c" stroke-width="1.2" stroke-linecap="round"/>
+      <path transform="translate(10 3) rotate(-13)" d="M-2.8 0C-4 4-4.8 9-4 14.5-3.5 17.5 3.5 17.5 4 14.5 4.8 9 4 4 2.8 0Z" fill="url(#fg)"/>
+     </g>
+    </defs>
+    <path d="M110 150C109 110 111 64 110 9" fill="none" stroke="#5f9a4c" stroke-width="2.2" stroke-linecap="round"/>
+    <use href="#fl" transform="translate(110 52) scale(.9)"/><use href="#fl" transform="translate(110 45) scale(-.95 .95)"/>
+    <use href="#fl" transform="translate(110 38) scale(.95)"/><use href="#fl" transform="translate(110 31) scale(-.85 .85)"/>
+    <use href="#fl" transform="translate(110 25) scale(.8)"/><use href="#fl" transform="translate(110 19) scale(-.7 .7)"/>
+    <use href="#fl" transform="translate(110 14) scale(.6)"/><use href="#fl" transform="translate(110 10) scale(-.45 .45)"/>
+   </g>
+   <g id="plant">
+    <g transform="translate(110 190)">
+     <use href="#lf" transform="rotate(-74) scale(.58)"/><use href="#lf" transform="rotate(74) scale(.56)"/>
+     <use href="#lf" transform="rotate(-52) scale(.78)"/><use href="#lf" transform="rotate(51) scale(.76)"/>
+     <use href="#lf" transform="rotate(-30) scale(.93)"/><use href="#lf" transform="rotate(29) scale(.9)"/>
+     <use href="#lf" transform="rotate(-10) scale(1.06)"/><use href="#lf" transform="rotate(11) scale(1)"/>
+    </g>
+    <g fill="#fff" fill-opacity=".6"><circle cx="106" cy="92" r="2.4"/><circle cx="121" cy="122" r="2"/><circle cx="93" cy="128" r="1.8"/></g>
+    <path class="pot-body" d="M64 196h92l-9 52q-37 8-74 0z" fill="#c4622d"/>
+    <rect class="pot-rim" x="58" y="184" width="104" height="17" rx="4" fill="#d4713a"/>
+    <path d="M64 201h92" stroke="#a24d22" stroke-width="2"/>
+   </g>
+   <g id="roots" fill="none" stroke="#7a5230" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="1.7" d="M109 201C98 205 86 209 77 219C74 223 74 228 76 233M110 201C106 212 96 220 91 232C89 237 90 241 92 244M110 201C108 216 102 228 103 242M110 201C111 220 110 234 112 247M110 201C112 216 118 228 117 242M110 201C114 212 124 220 129 232C131 237 130 241 128 244M111 201C122 205 134 209 143 219C146 223 147 228 145 233"/>
+    <path stroke-width=".9" d="M88.3 209.9Q90.3 211.1 94 212.3M81.2 214.9Q80.9 217.5 80.6 220M74.9 223.5Q75.7 226.4 77.5 229.2M75.2 230.8Q78.9 232.2 80.7 233.7M104.1 211.7Q104.4 214.4 105.1 217M98.3 219.7Q99.2 223 99.5 226.2M93.6 226.8Q94.3 230.2 95.6 233.5M89.9 236.9Q92.3 239.3 94.7 241.8M90.3 240.1Q89.2 242.7 86.5 245.3M106.9 215.9Q108 218.6 109.1 221.3M104.3 226.6Q102.7 228 99.1 229.4M103 235.8Q104.5 237.9 106.6 239.9M110.5 219.3Q107 222.2 105.2 225.1M110.7 231.5Q108.8 233.8 106.9 236.2M111.3 241.1Q109.5 243.3 108.5 245.6M113.1 215.9Q116.1 218.1 118.6 220.4M115.7 226.6Q114.6 229.3 112.7 232M117 235.8Q119.8 237.5 122.1 239.1M115.9 211.7Q115.1 215.4 115.8 219.1M121.7 219.7Q117.9 218.9 114.1 218.2M126.4 226.8Q130.4 227.8 132.8 228.7M130.1 236.9Q127.7 238.7 125.6 240.6M129.7 240.1Q126.5 241.5 124.3 242.9M131.7 209.9Q131.6 212.6 132.4 215.4M138.8 214.9Q135.8 215 132.7 215.2M145.7 230.8Q143.1 232.5 140.6 234.2"/>
+   </g>
+   <g class="ann">
+    <path d="M14 63L45 133"/><circle cx="45" cy="133" r="2"/><text x="-38" y="58">duri di tepi daun</text>
+    <path d="M156 100L196 66"/><circle cx="156" cy="100" r="2"/><text x="176" y="60">daun berisi gel</text>
+    <path d="M168 23L119.1 32.1"/><circle cx="119.1" cy="32.1" r="2"/><text x="160" y="18">bunga</text>
+    <path d="M-14 221L77 219"/><circle cx="77" cy="219" r="2"/><text x="-36" y="216">akar serabut</text>
+   </g>
+  </svg>
+ </figure>
+
+ <div class="body">
+  <nav class="tabs" aria-label="Materi">
+   <button class="tab on" data-t="klas"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V13M5 16.5V13h14v3.5"/></svg>Klasifikasi Lengkap</button>
+   <button class="tab" data-t="asal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Persebaran Wilayah</button>
+   <button class="tab" data-t="man"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/><path d="M6 12h3l1.5-3 3 6 1.5-3h3"/></svg>Manfaat Detail</button>
+   <button class="tab" data-t="kar"><svg viewBox="0 0 24 24"><path d="M12 22V8M12 12C5 12 3 8 3 4c6 0 9 3 9 8ZM12 16c7 0 9-4 9-8-6 0-9 3-9 8Z"/></svg>Karakteristik</button>
+   <button class="tab" data-t="fun"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8 14c-1.2-1-2-2.5-2-4a6 6 0 1 1 12 0c0 1.5-.8 3-2 4-.7.6-1 1.2-1 2h-6c0-.8-.3-1.4-1-2Z"/></svg>Fun Fact</button>
+   <button class="tab gm" data-t="game"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M12 9v6M8 15h8v5H8z"/></svg>Mini Game</button>
+  </nav>
+
+  <section class="pn" id="p-klas">
+   <h2>Klasifikasi Lengkap</h2>
+   <ul class="rk">
+    <li><span>Kingdom</span><div><b>Plantae</b><em>tumbuhan</em></div></li>
+    <li><span>Divisi</span><div><b>Magnoliophyta</b><em>tumbuhan berbunga (Angiospermae)</em></div></li>
+    <li><span>Kelas</span><div><b>Liliopsida</b><em>tumbuhan berkeping satu (monokotil)</em></div></li>
+    <li><span>Ordo</span><div><b>Asparagales</b></div></li>
+    <li><span>Famili</span><div><b>Asphodelaceae</b><em>dulu dimasukkan ke Liliaceae</em></div></li>
+    <li><span>Genus</span><div><b>Aloe</b></div></li>
+    <li><span>Spesies</span><div><b><i>Aloe vera</i> (L.) Burm.f.</b><em>sinonim: <i>Aloe barbadensis</i> Miller</em></div></li>
+   </ul>
+  </section>
+
+  <section class="pn" id="p-asal" hidden>
+   <h2>Asal Daerah</h2>
+   <p>Lidah buaya diperkirakan berasal dari bagian selatan Semenanjung Arab. Karena mudah diperbanyak dan tahan kering, ia dibawa pedagang dan pelaut ke banyak benua.</p>
+   <ul class="rk">
+    <li><span>Asal</span><div><b>Semenanjung Arab</b><em>diperkirakan, bagian selatan</em></div></li>
+    <li><span>Menyebar</span><div><b>Afrika Utara dan Mediterania</b></div></li>
+    <li><span>Lalu ke</span><div><b>Asia Selatan dan Tiongkok</b></div></li>
+    <li><span>Lalu ke</span><div><b>Karibia dan Amerika</b><em>nama <i>barbadensis</i> merujuk Pulau Barbados</em></div></li>
+    <li><span>Kini</span><div><b>Indonesia</b><em>dibudidayakan luas; Pontianak, Kalimantan Barat, dikenal sebagai sentranya</em></div></li>
+   </ul>
+   <p class="note">Habitat: daerah hangat dan kering, tanah berpasir dengan drainase baik, cahaya matahari penuh.</p>
+  </section>
+
+  <section class="pn" id="p-man" hidden>
+   <h2>Manfaat Detail</h2>
+   <h3>Medis</h3>
+   <ul>
+    <li>Gel pada kulit membantu menenangkan luka bakar ringan, termasuk kulit terbakar matahari, dan melembapkan.</li>
+    <li>Penelitian awal menunjukkan potensi untuk penyembuhan luka, psoriasis, dan plak gigi, tetapi buktinya belum konsisten.</li>
+    <li>Getah kuning di bawah kulit daun (lateks) adalah pencahar kuat. Jangan diminum sembarangan.</li>
+   </ul>
+   <h3>Ekologis</h3>
+   <ul>
+    <li>Tanaman penyimpan air yang hemat siram, cocok untuk lahan kering dan pekarangan sempit.</li>
+    <li>Bunganya menyediakan nektar bagi lebah dan burung penyerbuk.</li>
+    <li>Rumpunnya membantu menutup dan menahan tanah dari erosi di lahan kering.</li>
+   </ul>
+   <h3>Konsumsi dan perawatan</h3>
+   <ul>
+    <li>Daging daun diolah menjadi minuman, jus, dan nata de aloe setelah kulit dan getah kuning dibuang bersih.</li>
+    <li>Gelnya bahan umum untuk sabun, losion, dan perawatan rambut.</li>
+    <li>Makan tanpa pemurnian bisa memicu diare dan kram. Ibu hamil dan pengguna obat rutin sebaiknya bertanya ke tenaga kesehatan.</li>
+   </ul>
+   <h3>Sumber literasi</h3>
+   <p class="src">NCCIH (NIH), <a href="https://www.nccih.nih.gov/health/aloe-vera" target="_blank" rel="noopener">Aloe Vera</a>.<br>
+   Surjushe A, Vasani R, Saple DG. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2763764/" target="_blank" rel="noopener">Aloe vera: a short review</a>. Indian J Dermatol. 2008;53(4):163-166.<br>
+   Kew, Plants of the World Online: <i>Aloe vera</i> (L.) Burm.f.</p>
+  </section>
+  <section class="pn" id="p-kar" hidden>
+    <h2>Karakteristik</h2>
+    <h3>Batang</h3>
+    <ul>
+     <li>Memiliki batang yang sangat pendek, sehingga daun tampak tumbuh berumpun langsung dari pangkal tanaman.</li>
+     <li>Batangnya tebal dan tidak terlihat jelas karena tertutup oleh susunan daun.</li>
+    </ul>
+    <h3>Akar</h3>
+    <ul>
+     <li>Memiliki sistem perakaran serabut yang relatif dangkal dan menyebar di sekitar pangkal tanaman.</li>
+     <li>Akar membantu menyerap air dan unsur hara dari tanah.</li>
+    </ul>
+    <h3>Daun</h3>
+    <ul>
+     <li>Daunnya tebal, berdaging, berbentuk memanjang seperti tombak, dan tersusun melingkar membentuk roset.</li>
+     <li>Tepi daun memiliki gerigi atau duri kecil. Permukaan daun berwarna hijau hingga hijau keabu-abuan.</li>
+     <li>Bagian dalam daun mengandung gel bening yang berfungsi menyimpan air.</li>
+    </ul>
+    <h3>Buah</h3>
+    <ul>
+     <li>Buah lidah buaya berbentuk kapsul yang mengering ketika matang.</li>
+     <li>Di dalam buah terdapat biji-biji kecil berwarna gelap.</li>
+     <li>Buah terbentuk setelah bunga mengalami penyerbukan dan pembuahan.</li>
+    </ul>
+    <h3>Kandungan</h3>
+    <ul>
+     <li>Gel daun sebagian besar tersusun atas air.</li>
+     <li>Mengandung polisakarida, seperti acemannan, serta senyawa lain seperti asam amino, vitamin, mineral, enzim, dan senyawa fenolik.</li>
+     <li>Bagian lateks berwarna kekuningan mengandung senyawa antrakuinon, termasuk aloin.</li>
+    </ul>
+   </section>
+
+   <section class="pn" id="p-fun" hidden>
+    <h2>Fun Fact</h2>
+    <h3>Sejarah &amp; Julukan Kuno</h3>
+    <ul>
+     <li><b>Tanaman Keabadian:</b> Lidah buaya dikenal dengan julukan *Plant of Immortality* dalam tradisi Mesir Kuno. Tanaman ini dikaitkan dengan pemakaman dan kehidupan setelah kematian.</li>
+     <li><b>Rahasia Kecantikan Ratu Mesir:</b> Cleopatra dan Nefertiti kerap dikaitkan dalam cerita populer dengan penggunaan lidah buaya untuk perawatan kulit. Namun, kisah penggunaan rutinnya belum memiliki bukti sejarah yang kuat.</li>
+     <li><b>Bekal Perang Alexander Agung:</b> Menurut kisah yang sering diceritakan, Alexander Agung menaklukkan Pulau Socotra untuk mengamankan pasokan tanaman lidah buaya bagi perawatan luka tentaranya. Kebenaran kisah ini masih diperdebatkan.</li>
+    </ul>
+    <h3>Fakta Biologis yang Unik</h3>
+    <ul>
+     <li><b>Bukan Keluarga Kaktus:</b> Walaupun berduri dan tahan kondisi kering, lidah buaya bukan kaktus. Tanaman ini termasuk famili Asphodelaceae dan berkerabat dengan kelompok tumbuhan seperti bawang-bawangan serta lili dalam klasifikasi yang lebih luas.</li>
+     <li><b>Gel yang Didominasi Air:</b> Gel bening pada daun lidah buaya sebagian besar terdiri atas air (sering diperkirakan sekitar 99%). Sisanya mengandung berbagai senyawa, termasuk polisakarida dan senyawa bioaktif lainnya.</li>
+     <li><b>Metabolisme CAM:</b> Lidah buaya menggunakan fotosintesis CAM. Stomata daunnya terutama membuka pada malam hari untuk mengambil karbon dioksida, sehingga tanaman dapat menghemat air di lingkungan kering. Oksigen hasil fotosintesis terutama dilepaskan saat proses fotosintesis berlangsung pada siang hari.</li>
+    </ul>
+   </section>
+
+ </div>
+</main>
+<footer>Disusun oleh kelompok <b>Day Two &amp; the Child</b>, 9 Desember 2026</footer>
+
+<div id="game" hidden>
+ <div class="gw">
+  <canvas id="cv"></canvas>
+  <div class="hud"><button id="ex">Kembali ke materi</button><span id="sc">0</span></div>
+  <div id="ov"></div>
+ </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* Audio: file suara disimpan di Assets/sound/ pada repositori */
+const soundPath='Assets/sound/';
+const bgMusic=new Audio(soundPath+'Backsound_Awal.mp3');
+const gameMusic=new Audio(soundPath+'Sound_Minigame.mp3');
+const uiSfx=new Audio(soundPath+'sfx_Inti.mp3');
+const gameSfx=new Audio(soundPath+'sfx_minigame.mp3');
+bgMusic.loop=true; gameMusic.loop=true;
+bgMusic.volume=.35; gameMusic.volume=.4; uiSfx.volume=.65; gameSfx.volume=.7;
+let activeMusic=null;
+function playMusic(track){
+ if(activeMusic===track&&!track.paused)return;
+ if(activeMusic){activeMusic.pause();activeMusic.currentTime=0}
+ activeMusic=track;
+ track.currentTime=0;
+ const attempt=track.play();
+ if(attempt&&attempt.catch)attempt.catch(()=>{});
+}
+function playSfx(audio){
+ try{audio.currentTime=0;const attempt=audio.play();if(attempt&&attempt.catch)attempt.catch(()=>{})}catch(e){}
+}
+/* Browser dapat menahan autoplay; musik dicoba lagi setelah interaksi pertama. */
+playMusic(bgMusic);
+let audioUnlocked=false;
+function unlockAudio(){
+ if(audioUnlocked)return;
+ audioUnlocked=true;
+ if(activeMusic&&activeMusic.paused){const attempt=activeMusic.play();if(attempt&&attempt.catch)attempt.catch(()=>{})}
+ document.removeEventListener('pointerdown',unlockAudio);
+ document.removeEventListener('keydown',unlockAudio);
+}
+document.addEventListener('pointerdown',unlockAudio);
+document.addEventListener('keydown',unlockAudio);
+$$('.tab').forEach(b=>b.onclick=()=>{playSfx(uiSfx);const t=b.dataset.t;if(t==='game')return openGame();$$('.tab').forEach(e=>e.classList.toggle('on',e===b));$$('.pn').forEach(p=>p.hidden=p.id!=='p-'+t)});
+
+/* Kapal = ilustrasi tanaman yang sama dengan di halaman */
+const al=$('#al'),ship=new Image();
+ship.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 262" width="220" height="262"><defs>'+al.querySelector('defs').innerHTML+'</defs>'+al.querySelector('#plant').innerHTML+'</svg>');
+
+const G=$('#game'),cv=$('#cv'),c=cv.getContext('2d'),ov=$('#ov'),gw=$('.gw');
+let H=700,k=1,S=null,run=false,raf=0,t0=0;const K={};
+const rnd=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const best=()=>{try{return+localStorage.getItem('lb-best')||0}catch(e){return 0}};
+function size(){const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;cv.width=w*d;cv.height=h*d;k=w/400;H=h/k;c.setTransform(d*k,0,0,d*k,0,0)}
+addEventListener('resize',()=>{if(!G.hidden)size()});
+
+function reset(){S={px:200,sc:0,life:3,bul:[],pest:[],pt:[],fire:0,sp:1,time:0,inv:0,shake:0,dots:Array.from({length:36},()=>({x:rnd(0,400),y:rnd(0,H),r:rnd(.8,2.2),v:rnd(6,20),o:Math.random()<.2}))}}
+function openGame(){G.hidden=false;document.body.style.overflow='hidden';playMusic(gameMusic);size();reset();showOv('start');t0=performance.now();raf=requestAnimationFrame(loop)}
+$('#ex').onclick=()=>{playSfx(uiSfx);cancelAnimationFrame(raf);run=false;G.hidden=true;document.body.style.overflow='';playMusic(bgMusic)};
+function showOv(m){
+ ov.innerHTML=m==='start'?'<h2>Lidah Buaya vs Hama</h2><p>Geser jari, mouse, atau tombol panah kiri dan kanan. Botol semprot ampas kopi menembak otomatis. Jangan biarkan hama sampai ke daun.</p><button id="go">Mulai</button>':'<h2>Daunmu habis dimakan</h2><p>Skor <b>'+S.sc+'</b>, terbaik <b>'+best()+'</b></p><button id="go">Main lagi</button>';
+ ov.hidden=false;$('#go').onclick=()=>{playSfx(uiSfx);reset();ov.hidden=true;run=true};
+}
+function over(){run=false;if(S.sc>best())try{localStorage.setItem('lb-best',S.sc)}catch(e){}showOv('over')}
+
+const mv=e=>{if(S){const r=gw.getBoundingClientRect();S.px=cl((e.clientX-r.left)/k,24,376)}};
+gw.addEventListener('pointermove',mv);gw.addEventListener('pointerdown',mv);
+addEventListener('keydown',e=>K[e.key.toLowerCase()]=1);addEventListener('keyup',e=>K[e.key.toLowerCase()]=0);
+
+/* Hama */
+const T=[{hp:2,v:[32,46],r:14,pts:10},{hp:1,v:[58,78],r:11,pts:15},{hp:3,v:[22,32],r:15,pts:25}];
+const P=[
+ /* kutu putih */p=>{c.fillStyle='#fffaf0';for(let i=0;i<12;i++){const a=i/12*6.283;c.beginPath();c.arc(Math.cos(a)*10,Math.sin(a)*13,2.6,0,6.3);c.fill()}
+  c.strokeStyle='#fffaf0';c.lineWidth=2;c.beginPath();c.moveTo(-3,-13);c.lineTo(-5,-21);c.moveTo(3,-13);c.lineTo(5,-21);c.stroke();
+  c.fillStyle='#ece3d0';c.beginPath();c.ellipse(0,0,10,13,0,0,6.3);c.fill();
+  c.strokeStyle='#c9bda3';c.lineWidth=1;for(const y of[-6,-1,4]){c.beginPath();c.moveTo(-8,y);c.quadraticCurveTo(0,y+3,8,y);c.stroke()}
+  c.fillStyle='#3b2f2a';c.fillRect(-5,7,2,2);c.fillRect(3,7,2,2)},
+ /* kutu daun */p=>{const w=Math.sin(p.t*14)*3;c.strokeStyle='#4b6b1f';c.lineWidth=1.3;
+  for(const s of[-1,1])for(const y of[-4,1,6]){c.beginPath();c.moveTo(s*5,y);c.lineTo(s*13,y+3+w*s*.4);c.stroke()}
+  c.beginPath();c.moveTo(-3,10);c.lineTo(-7,19);c.moveTo(3,10);c.lineTo(7,19);c.stroke();
+  c.fillStyle='#8fc13f';c.beginPath();c.ellipse(0,-1,7.5,10,0,0,6.3);c.fill();c.beginPath();c.arc(0,9,5,0,6.3);c.fill();
+  c.fillStyle='#c0392b';c.fillRect(-3.5,8,2,2);c.fillRect(1.5,8,2,2)},
+ /* ulat */p=>{for(let i=0;i<4;i++){c.fillStyle=i%2?'#7fae3a':'#9bc84c';c.beginPath();c.arc(Math.sin(p.t*5+i)*3,-16+i*10,7,0,6.3);c.fill()}
+  c.fillStyle='#c9772a';c.beginPath();c.arc(Math.sin(p.t*5+4)*3,17,7.5,0,6.3);c.fill();c.fillStyle='#2b1d12';c.fillRect(-4,15,2,2.4);c.fillRect(2,15,2,2.4)}
+];
+function spawn(){const r=Math.random(),ty=r<.4?0:r<.75?1:2,s=T[ty],x0=rnd(40,360);
+ S.pest.push({ty,x0,x:x0,y:-24,t:0,ph:rnd(0,6),hp:s.hp,r:s.r,pts:s.pts,v:rnd(s.v[0],s.v[1])*(1+Math.min(1,S.time/90)),sp:[]})}
+const BR=['#5a3a22','#7a5230','#3e2615','#8d6340'];
+function splash(x,y,n){for(let i=0;i<n;i++)S.pt.push({x,y,vx:rnd(-90,90),vy:rnd(-110,30),l:rnd(.35,.7),r:rnd(1.2,3),c:BR[i%4]})}
+function hurt(){S.life--;S.inv=1;S.shake=.25;splash(S.px,H-70,12);if(S.life<=0)over()}
+
+function step(dt){
+ S.time+=dt;S.inv-=dt;S.shake-=dt;
+ const d=(K.arrowright||K.d?1:0)-(K.arrowleft||K.a?1:0);S.px=cl(S.px+d*300*dt,24,376);
+ if((S.fire-=dt)<=0){S.fire=.27;S.bul.push({x:S.px,y:H-98,t:0})}
+ if((S.sp-=dt)<=0){S.sp=Math.max(.4,1.15-S.time*.012);spawn()}
+ S.bul.forEach(b=>{b.y-=430*dt;b.t+=dt});
+ S.pest.forEach(p=>{p.y+=p.v*dt;p.t+=dt;if(p.ty==1)p.x=p.x0+Math.sin(p.t*3+p.ph)*34;if(p.ty==2)p.x=p.x0+Math.sin(p.t*1.6+p.ph)*14});
+ for(const b of S.bul)for(const p of S.pest)if(!b.d&&!p.d&&Math.hypot(b.x-p.x,b.y-p.y)<p.r+4){
+  b.d=1;p.hp--;p.sp.push([rnd(-6,6),rnd(-7,7),rnd(2,4)]);splash(b.x,b.y,6);
+  if(p.hp<=0){p.d=1;S.sc+=p.pts;playSfx(gameSfx);splash(p.x,p.y,16)}}
+ for(const p of S.pest){if(p.d)continue;
+  if(p.y>H-58){p.d=1;hurt()}else if(S.inv<=0&&Math.hypot(p.x-S.px,p.y-(H-62))<p.r+20){p.d=1;hurt()}}
+ S.bul=S.bul.filter(b=>!b.d&&b.y>-20);S.pest=S.pest.filter(p=>!p.d);
+ S.pt.forEach(q=>{q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=320*dt;q.l-=dt});S.pt=S.pt.filter(q=>q.l>0);
+}
+function bottle(b){c.save();c.translate(b.x,b.y);c.rotate(Math.sin(b.t*16)*.14);
+ c.fillStyle='rgba(250,249,245,.45)';c.beginPath();c.roundRect(-4.5,-3,9,15,2);c.fill();
+ c.fillStyle='#6b4226';c.beginPath();c.roundRect(-3.5,2.5,7,8.5,1.5);c.fill();
+ c.fillStyle='#d9730d';c.fillRect(-2,-6,4,3.5);
+ c.fillStyle='#faf9f5';c.beginPath();c.roundRect(-3,-9,8,4,1.5);c.fill();c.restore()}
+function draw(){
+ c.save();c.fillStyle='#173121';c.fillRect(0,0,400,H);
+ if(S.shake>0)c.translate(rnd(-3,3),rnd(-3,3));
+ for(const d of S.dots){c.fillStyle=d.o?'rgba(217,115,13,.25)':'rgba(237,242,235,.12)';c.beginPath();c.arc(d.x,d.y,d.r,0,6.3);c.fill()}
+ c.fillStyle='#2b1d12';c.fillRect(0,H-30,400,30);c.fillStyle='#3a2a1b';
+ for(let i=0;i<14;i++){c.beginPath();c.arc((i*61)%400,H-14+(i%3)*5,2.5,0,6.3);c.fill()}
+ S.pest.forEach(p=>{c.save();c.translate(p.x,p.y);P[p.ty](p);c.fillStyle='rgba(90,58,34,.85)';p.sp.forEach(s=>{c.beginPath();c.arc(s[0],s[1],s[2],0,6.3);c.fill()});c.restore()});
+ S.bul.forEach(bottle);
+ if(ship.complete&&ship.naturalWidth&&(S.inv<=0||Math.floor(S.inv*12)%2))c.drawImage(ship,S.px-28,H-96,56,66);
+ S.pt.forEach(q=>{c.fillStyle=q.c;c.beginPath();c.arc(q.x,q.y,q.r,0,6.3);c.fill()});
+ for(let i=0;i<3;i++){c.fillStyle=i<S.life?'#7fb865':'rgba(237,242,235,.15)';c.beginPath();c.ellipse(376-i*18,26,4.5,9,.5,0,6.3);c.fill()}
+ c.restore()}
+function loop(n){raf=requestAnimationFrame(loop);const dt=Math.min(.05,(n-t0)/1e3);t0=n;
+ S.dots.forEach(d=>{d.y+=d.v*dt;if(d.y>H+4)d.y=-4});if(run)step(dt);draw();$('#sc').textContent=S.sc}
+</script>
+</body>
+</html>
